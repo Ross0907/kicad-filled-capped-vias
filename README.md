@@ -40,18 +40,26 @@ JLCPCB's "capped and filled" (POFV) via option.
 `io.github.roshan-0907.pofv-via-3d-<version>.zip` from the
 [latest release](https://github.com/Ross0907/kicad-filled-capped-vias/releases/latest),
 then in KiCad open **Plugin and Content Manager → Install from File…** and pick
-the zip. This also upgrades an earlier install of the plugin.
+the zip. Later releases installed this way upgrade in place.
+
+> **Upgrading from a manual install:** if you installed an earlier version by
+> copying `pofv_via_3d` into `Documents/KiCad/10.0/plugins/`, delete that folder
+> and restart KiCad before installing the zip. The Plugin Manager does not remove
+> manually copied plugins, and two copies with the same identifier conflict.
 
 **Manually.** Copy the `pofv_via_3d` folder into your KiCad 10 plugins folder
 (`Documents/KiCad/10.0/plugins/` on Windows, Linux and macOS) and restart KiCad.
+Use one method or the other, not both.
 
 On first use KiCad creates the plugin's Python environment and installs
-`kicad-python` (internet needed once). The via icon appears on the PCB editor
-toolbar; the other actions are under **Tools → External Plugins**.
+`kicad-python` (internet needed once). The **Make Vias Filled & Capped (POFV)**
+and **Mark Vias in 3D Viewer** buttons appear on the PCB editor toolbar; the two
+remove actions are under **Tools → External Plugins**.
 
 ## Use
 
-Select some vias (or none, for all of them) and click the toolbar button. Open
+Select some vias (or none, for all of them) and click **Make Vias Filled &
+Capped (POFV)**. Open
 the 3D viewer, and press reload if it does not refresh on its own.
 
 No plugin needed for a quick one-off? Select the vias and set **Front tenting**
@@ -60,7 +68,7 @@ and **Back tenting** to *Tented* in the Properties panel.
 ## Reliability
 
 Each action opens a fresh connection to the editor that launched it. Reads
-time out after 10 s and are retried at most three times for a busy editor or a
+time out after 10 s and are attempted at most three times (up to two retries) for a busy editor or a
 dropped connection; a failed read never silently switches from the selection
 to every via. Updates are sent once inside one commit and are **never replayed**
 after a timeout. If a write fails, the plugin cancels its commit, and tells you

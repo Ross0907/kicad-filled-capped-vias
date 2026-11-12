@@ -12,6 +12,8 @@
 - Busy-editor, wrong-instance and missing-API errors explain what to do, and a
   message box shows them on Windows where KiCad hides plugin output.
 - Bounded diagnostic log (`KiCadPOFV/pofv.log`) and a read-only `--check` mode.
+- Upgrading from a manual install: delete `Documents/KiCad/10.0/plugins/pofv_via_3d`
+  and restart KiCad before installing the Plugin Manager zip.
 - Repository restructured as a KiCad Plugin Manager package with reproducible
   release builds, schema-validated metadata and CI.
 
