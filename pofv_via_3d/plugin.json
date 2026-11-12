@@ -1,9 +1,11 @@
 {
+  "$schema": "https://go.kicad.org/api/schemas/v1",
   "identifier": "io.github.roshan-0907.pofv-via-3d",
   "name": "Filled & Capped Vias (POFV)",
   "description": "Marks vias as filled, capped and tented so the 3D viewer shows them solid under solder mask, like traces",
   "runtime": {
-    "type": "python"
+    "type": "python",
+    "min_version": "3.9"
   },
   "actions": [
     {
@@ -40,6 +42,42 @@
       "icons-dark": [
         "icons/clear_dark_24.png",
         "icons/clear_dark_48.png"
+      ]
+    },
+    {
+      "identifier": "mark-vias",
+      "name": "Mark Vias in 3D Viewer",
+      "description": "Draw a marker on User.Eco1 (top) and B.Adhesive (bottom) over the selected vias, or all vias, so they stand out in the 3D viewer. Markers are not fabrication layers.",
+      "show-button": true,
+      "scopes": [
+        "pcb"
+      ],
+      "entrypoint": "mark_vias.py",
+      "icons-light": [
+        "icons/mark_light_24.png",
+        "icons/mark_light_48.png"
+      ],
+      "icons-dark": [
+        "icons/mark_dark_24.png",
+        "icons/mark_dark_48.png"
+      ]
+    },
+    {
+      "identifier": "unmark-vias",
+      "name": "Remove Via Markers",
+      "description": "Remove the via markers from User.Eco1 and B.Adhesive for the selected vias, or all vias",
+      "show-button": false,
+      "scopes": [
+        "pcb"
+      ],
+      "entrypoint": "unmark_vias.py",
+      "icons-light": [
+        "icons/unmark_light_24.png",
+        "icons/unmark_light_48.png"
+      ],
+      "icons-dark": [
+        "icons/unmark_dark_24.png",
+        "icons/unmark_dark_48.png"
       ]
     }
   ]

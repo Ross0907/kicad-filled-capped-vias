@@ -8,7 +8,7 @@ from kipy.proto.board import board_types_pb2 as bt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pofv_via_3d"))
 
-import pofv  # noqa: E402
+import pofv
 
 
 def test_make_pofv_sets_fill_cap_and_tenting():
@@ -66,7 +66,8 @@ class FakeBoard:
     def get_vias(self):
         return self._vias
 
-    def get_selection(self):
+    def get_selection(self, types=None):
+        assert types == pofv.KiCadObjectType.KOT_PCB_VIA
         return self._selection
 
 
