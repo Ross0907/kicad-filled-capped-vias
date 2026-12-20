@@ -3,7 +3,8 @@ name = "kicad-filled-capped-vias"
 version = "1.2.0"
 description = "KiCad 10 IPC plugin: filled & capped (POFV) vias under solder mask in the 3D viewer"
 requires-python = ">=3.9"
-license = {file = "LICENSE"}
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 dependencies = ["kicad-python>=0.7.0"]
 
 [project.optional-dependencies]
