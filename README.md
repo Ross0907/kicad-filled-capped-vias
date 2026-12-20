@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Ross0907/kicad-filled-capped-vias/actions/workflows/ci.yml/badge.svg)](https://github.com/Ross0907/kicad-filled-capped-vias/actions/workflows/ci.yml)
 [![KiCad 10](https://img.shields.io/badge/KiCad-10.0.6%2B-314cb0)](https://www.kicad.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-red.svg)](LICENSE)
 
 A KiCad 10 IPC plugin that makes **filled and capped vias** (POFV, IPC-4761 Type VII)
 look right in the 3D viewer: solid, covered by solder mask, exactly like a trace.
@@ -106,4 +106,4 @@ PCM metadata (with SHA-256 and sizes) to the GitHub release.
 
 ## License
 
-[MIT](LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). The GitHub download can be installed manually; MITNC-1.0 does not meet the open-source licensing requirement for KiCad’s official add-on repository.
